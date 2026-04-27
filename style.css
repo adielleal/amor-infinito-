@@ -1,0 +1,114 @@
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+  overflow: hidden;
+  position: relative;
+}
+
+/* 🌌 ESTRELLAS */
+body::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, white, transparent),
+    radial-gradient(2px 2px at 80% 40%, white, transparent),
+    radial-gradient(1px 1px at 50% 90%, white, transparent),
+    radial-gradient(1.5px 1.5px at 10% 70%, white, transparent);
+  background-size: 200% 200%;
+  animation: estrellas 160s linear infinite;
+  opacity: 0.7;
+}
+
+body::after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  background-image:
+    radial-gradient(1px 1px at 15% 25%, white, transparent),
+    radial-gradient(1px 1px at 60% 60%, white, transparent),
+    radial-gradient(1px 1px at 90% 80%, white, transparent);
+  background-size: 300% 300%;
+  animation: estrellas 260s linear infinite reverse;
+  opacity: 0.4;
+}
+
+@keyframes estrellas {
+  from { transform: translate(0,0); }
+  to { transform: translate(-30%,-30%); }
+}
+
+/* 💖 CONTENIDO */
+.container {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 20px;
+  max-width: 420px;
+}
+
+.botones {
+  position: relative;
+  height: 80px;
+}
+
+button {
+  font-size: 1.1em;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+#btn-si {
+  background: #4fa3ff;
+  color: white;
+}
+
+#btn-no {
+  background: #ff4f6d;
+  color: white;
+  position: absolute;
+  left: 60%;
+  top: 0;
+  transition: all 0.2s ease;
+}
+
+#contador {
+  margin: 15px 0;
+  font-size: 1.1em;
+}
+
+#corazon {
+  font-size: 40px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  animation: latido 1s infinite;
+}
+
+@keyframes latido {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+}
+
+#amor img {
+  width: 100%;
+  max-width: 280px;
+  margin-top: 15px;
+  border-radius: 15px;
+}
+
+.oculto {
+  display: none;
+}
